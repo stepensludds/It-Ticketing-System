@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">
+    <i class="bi bi-person-gear"></i> Edit User Role
+  </h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+    <%= link_to admin_users_path, class: "btn btn-outline-secondary" do %>
+      <i class="bi bi-arrow-left"></i> Back to Users
+    <% end %>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-person"></i> User Information</h5>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label text-muted">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="text" class="form-control" value="<%= @user.email %>" disabled>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted">User ID</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-hash"></i></span>
+            <input type="text" class="form-control" value="<%= @user.id %>" disabled>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted">Current Role</label>
+          <div>
+            <%= role_badge(@user.role) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-shield-check"></i> Update Role</h5>
+      </div>
+      <div class="card-body">
+        <%= form_with(model: @user, url: admin_user_path(@user)) do |form| %>
+          <div class="mb-3">
+            <%= form.label :role, "Select New Role", class: "form-label" %>
+            <%= form.select :role, 
+                [["End User", "end_user"], ["Agent", "agent"], ["Admin", "admin"]], 
+                {}, 
+                class: "form-select" %>
+            <div class="form-text">
+              <i class="bi bi-info-circle"></i> Choose the appropriate role for this user
+            </div>
+          </div>
+
+          <div class="alert alert-warning" role="alert">
+            <i class="bi bi-exclamation-triangle"></i>
+            <strong>Warning:</strong> Changing a user's role will immediately affect their permissions and access level.
+          </div>
+
+          <div class="d-flex gap-2">
+            <%= form.submit "Update User Role", class: "btn btn-primary" %>
+            <%= link_to "Cancel", admin_users_path, class: "btn btn-secondary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-header bg-light">
+        <h6 class="mb-0"><i class="bi bi-info-circle"></i> Role Descriptions</h6>
+      </div>
+      <div class="card-body">
+        <ul class="small mb-0">
+          <li><strong>End User:</strong> Can create and manage their own tickets</li>
+          <li><strong>Agent:</strong> Can view and manage all tickets</li>
+          <li><strong>Admin:</strong> Full access including user management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

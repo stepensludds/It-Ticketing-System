@@ -1,0 +1,100 @@
+<% content_for :title, "Sign In - TicketFlow" %>
+
+<div class="login-page">
+  <div class="login-container">
+    <div class="row g-0 shadow-lg">
+      <!-- Left Column: Marketing/Branding -->
+      <div class="col-lg-6 login-branding d-none d-lg-flex">
+        <div class="branding-content">
+          <div class="logo-section">
+            <i class="bi bi-ticket-perforated-fill display-3 text-white mb-3"></i>
+            <h1 class="brand-name">TicketFlow</h1>
+            <p class="brand-tagline">Internal IT Support Portal</p>
+          </div>
+          
+          <div class="features-list">
+            <div class="feature-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Centralized ticketing for internal IT issues</span>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Track, prioritize, and resolve support requests</span>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Real-time collaboration between teams</span>
+            </div>
+            <div class="feature-item">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Comprehensive reporting and analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Login Form -->
+      <div class="col-lg-6 login-form-section">
+        <div class="login-form-content">
+          <!-- Mobile Logo -->
+          <div class="mobile-logo d-lg-none text-center mb-4">
+            <i class="bi bi-ticket-perforated-fill display-4 text-primary"></i>
+            <h2 class="brand-name-mobile">TicketFlow</h2>
+            <p class="text-muted">Internal IT Support Portal</p>
+          </div>
+
+          <div class="form-header">
+            <h2 class="form-title">Welcome back</h2>
+            <p class="form-subtitle">Sign in to access your support dashboard</p>
+          </div>
+
+          <div class="company-email-notice">
+            <i class="bi bi-info-circle"></i>
+            <span>Use your company email (e.g., <strong>your.name@example.com</strong>) to sign in</span>
+          </div>
+
+          <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "login-form" }) do |f| %>
+            <div class="form-group mb-3">
+              <%= f.label :email, "Email Address", class: "form-label" %>
+              <%= f.email_field :email, 
+                  autofocus: true, 
+                  autocomplete: "email", 
+                  class: "form-control form-control-lg",
+                  placeholder: "your.name@example.com" %>
+            </div>
+
+            <div class="form-group mb-3">
+              <%= f.label :password, "Password", class: "form-label" %>
+              <%= f.password_field :password, 
+                  autocomplete: "current-password", 
+                  class: "form-control form-control-lg",
+                  placeholder: "Enter your password" %>
+            </div>
+
+            <% if devise_mapping.rememberable? %>
+              <div class="form-group mb-4">
+                <div class="form-check">
+                  <%= f.check_box :remember_me, class: "form-check-input" %>
+                  <%= f.label :remember_me, class: "form-check-label" %>
+                </div>
+              </div>
+            <% end %>
+
+            <div class="form-group mb-3">
+              <%= f.submit "Sign In", class: "btn btn-primary btn-lg w-100 login-button" %>
+            </div>
+          <% end %>
+
+          <div class="form-footer">
+            <%= render "devise/shared/links" %>
+          </div>
+
+          <div class="security-notice">
+            <i class="bi bi-shield-check"></i>
+            <small>Your connection is secure and encrypted</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

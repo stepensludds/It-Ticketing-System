@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">
+    <i class="bi bi-person-plus"></i> Create New User
+  </h1>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <%= form_with(model: @user, url: admin_users_path, local: true) do |form| %>
+          <% if @user.errors.any? %>
+            <div class="alert alert-danger">
+              <h5><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h5>
+              <ul class="mb-0">
+                <% @user.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="mb-3">
+            <%= form.label :email, class: "form-label" %>
+            <%= form.email_field :email, class: "form-control", placeholder: "user@example.com", required: true %>
+            <div class="form-text">The user will receive a temporary password after creation.</div>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :role, class: "form-label" %>
+            <%= form.select :role, 
+                options_for_select([
+                  ['Admin', 'admin'],
+                  ['Agent', 'agent'],
+                  ['End User', 'end_user']
+                ], @user.role), 
+                {}, 
+                { class: "form-select", required: true } %>
+            <div class="form-text">
+              <strong>Admin:</strong> Full system access<br>
+              <strong>Agent:</strong> Can manage all tickets<br>
+              <strong>End User:</strong> Can create and view own tickets
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <%= form.submit "Create User", class: "btn btn-primary" %>
+            <%= link_to "Cancel", admin_users_path, class: "btn btn-outline-secondary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="alert alert-info mt-3">
+      <i class="bi bi-info-circle"></i> 
+      <strong>Note:</strong> A temporary password will be automatically generated and displayed after user creation. 
+      Make sure to copy it and provide it to the user securely.
+    </div>
+  </div>
+</div>

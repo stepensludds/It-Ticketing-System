@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: end_user
+  ticket: one
+  message: MyString
+  read_at: 2025-11-14 21:28:53
+
+two:
+  user: another_end_user
+  ticket: two
+  message: MyString
+  read_at: 2025-11-14 21:28:53

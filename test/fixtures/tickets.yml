@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Test Ticket One
+  description: This is a test ticket description
+  status: 0  # open
+  priority: 1  # medium
+  user: end_user
+
+two:
+  title: Test Ticket Two
+  description: Another test ticket
+  status: 1  # in_progress
+  priority: 2  # high
+  user: another_end_user
+  assigned_agent: agent
+
+three:
+  title: Test Ticket Three
+  description: Third test ticket
+  status: 0  # open
+  priority: 0  # low
+  user: end_user

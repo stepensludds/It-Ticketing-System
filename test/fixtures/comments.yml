@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+public_comment_by_admin:
+  ticket: one
+  user: admin
+  body: "This is a public comment from an admin"
+  internal: false
+
+internal_note_by_agent:
+  ticket: one
+  user: agent
+  body: "This is an internal note from an agent"
+  internal: true
+
+public_comment_by_user:
+  ticket: one
+  user: end_user
+  body: "This is a comment from the ticket owner"
+  internal: false
+
+another_public_comment:
+  ticket: two
+  user: agent
+  body: "Working on this ticket now"
+  internal: false

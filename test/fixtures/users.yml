@@ -1,0 +1,29 @@
+admin:
+  email: admin@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'test-password') %>
+  role: admin
+
+agent:
+  email: agent@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'test-password') %>
+  role: agent
+
+end_user:
+  email: user@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'test-password') %>
+  role: end_user
+
+another_end_user:
+  email: another_user@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'test-password') %>
+  role: end_user
+
+one:
+  email: one@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'test-password') %>
+  role: end_user
+
+two:
+  email: two@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'test-password') %>
+  role: end_user

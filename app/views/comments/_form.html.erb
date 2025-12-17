@@ -1,0 +1,66 @@
+<% comment = local_assigns[:comment] || Comment.new %>
+
+<%= turbo_frame_tag "new_comment" do %>
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-light">
+      <h5 class="mb-0">
+        <i class="bi bi-reply"></i>
+        Add a comment
+      </h5>
+    </div>
+    <div class="card-body">
+      <%= form_with(model: [ticket, comment],
+                    html: { multipart: true }) do |f| %>
+
+        <% if comment&.errors&.any? %>
+          <div class="alert alert-danger" role="alert">
+            <h6 class="alert-heading">Please fix the following errors:</h6>
+            <ul class="mb-0">
+              <% comment.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= f.label :body, "Message", class: "form-label" %>
+          <%= f.text_area :body,
+                          rows: 4,
+                          class: "form-control",
+                          placeholder: "Write your reply or note...",
+                          value: comment&.body %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :attachments, "Attachments", class: "form-label" %>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-paperclip"></i>
+            </span>
+            <%= f.file_field :attachments,
+                             multiple: true,
+                             class: "form-control",
+                             accept: "image/png,image/jpg,image/jpeg,image/gif,application/pdf" %>
+          </div>
+          <div class="form-text">
+            You can attach images or PDFs (max 10 MB each).
+          </div>
+        </div>
+
+        <% if current_user.admin? || current_user.agent? %>
+          <div class="form-check mb-3">
+            <%= f.check_box :internal, class: "form-check-input", id: "comment_internal" %>
+            <%= f.label :internal, class: "form-check-label" do %>
+              <i class="bi bi-lock"></i> Internal note (visible only to agents/admins)
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="d-flex justify-content-end">
+          <%= f.submit "Post comment", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

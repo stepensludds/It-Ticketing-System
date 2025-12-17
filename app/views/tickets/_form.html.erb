@@ -1,0 +1,62 @@
+<%= form_with(model: ticket, html: { multipart: true }, class: "needs-validation", novalidate: true) do |form| %>
+  <% if ticket.errors.any? %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <h5 class="alert-heading">
+        <i class="bi bi-exclamation-triangle"></i>
+        <%= pluralize(ticket.errors.count, "error") %> prohibited this ticket from being saved:
+      </h5>
+      <ul class="mb-0">
+        <% ticket.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" do %>
+      <i class="bi bi-card-heading"></i> Title <span class="text-danger">*</span>
+    <% end %>
+    <%= form.text_field :title, class: "form-control", placeholder: "Enter ticket title", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" do %>
+      <i class="bi bi-text-paragraph"></i> Description <span class="text-danger">*</span>
+    <% end %>
+    <%= form.text_area :description, class: "form-control", rows: 6, placeholder: "Describe the issue in detail...", required: true %>
+  </div>
+
+  <% if current_user.admin? || current_user.agent? %>
+    <div class="mb-3">
+      <%= form.label :status, class: "form-label" do %>
+        <i class="bi bi-flag"></i> Status
+      <% end %>
+      <%= form.select :status, Ticket.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "form-select" %>
+      <div class="form-text">Only admins and agents can change the status</div>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :priority, class: "form-label" do %>
+      <i class="bi bi-exclamation-circle"></i> Priority <span class="text-danger">*</span>
+    <% end %>
+    <%= form.select :priority, Ticket.priorities.keys.map { |p| [p.humanize, p] }, {}, class: "form-select", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :attachments, class: "form-label" do %>
+      <i class="bi bi-paperclip"></i> Attachments (optional)
+    <% end %>
+    <%= form.file_field :attachments, multiple: true, class: "form-control", direct_upload: false %>
+    <div class="form-text">You can select multiple files (images or PDFs, max 10 MB each).</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <%= form.submit class: "btn btn-primary" do %>
+      <i class="bi bi-check-circle"></i> <%= ticket.new_record? ? "Create Ticket" : "Update Ticket" %>
+    <% end %>
+    <%= link_to "Cancel", tickets_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>

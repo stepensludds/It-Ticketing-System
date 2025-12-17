@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+admin_wiki:
+  title: "Admin's Wiki Article"
+  content: "This is a wiki article created by an admin."
+  author: admin
+
+agent_wiki:
+  title: "Agent's Wiki Article"
+  content: "This is a wiki article created by an agent."
+  author: agent

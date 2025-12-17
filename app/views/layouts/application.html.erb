@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Ticketing System" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ticketing System">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Bootstrap 5 CSS %>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <%# Top Navbar %>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="<%= unauthenticated_root_path %>">
+          <i class="bi bi-ticket-perforated"></i> Ticketing System
+        </a>
+        
+        <% if user_signed_in? %>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <% if current_user.agent? %>
+                    <span class="user-status-indicator status-<%= current_user.availability_status %>"></span>
+                  <% end %>
+                  <i class="bi bi-person-circle"></i> 
+                  <span class="d-none d-lg-inline"><%= current_user.email %></span>
+                  <span class="d-lg-none">Account</span>
+                  <span class="badge bg-light text-dark ms-1"><%= current_user.role.humanize %></span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                  <li class="dropdown-item-text d-lg-none">
+                    <small class="text-muted"><%= current_user.email %></small>
+                  </li>
+                  <li class="d-lg-none"><hr class="dropdown-divider"></li>
+                  
+                  <% if current_user.agent? %>
+                    <li class="dropdown-item-text">
+                      <strong>Change Status:</strong>
+                    </li>
+                    <li>
+                      <%= form_with url: user_status_path, method: :patch, local: true, class: "px-3 py-2" do |f| %>
+                        <div class="d-flex align-items-center gap-2">
+                          <%= f.select :availability_status,
+                            User.availability_statuses.keys.map { |status| [status.humanize, status] },
+                            { selected: current_user.availability_status },
+                            { class: "form-select form-select-sm" } %>
+                          <%= f.submit "Set", class: "btn btn-sm btn-primary" %>
+                        </div>
+                      <% end %>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                  <% end %>
+                  
+                  <li>
+                    <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "dropdown-item", form: { style: "display: inline;" } %>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        <% else %>
+          <div class="d-flex">
+            <%= link_to "Login", new_user_session_path, class: "btn btn-light btn-sm" %>
+          </div>
+        <% end %>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <% if user_signed_in? %>
+          <%# Sidebar Navigation %>
+          <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+            <div class="position-sticky pt-3">
+              <ul class="nav flex-column">
+                <li class="nav-item">
+                  <%= link_to authenticated_root_path, class: "nav-link #{current_page?(authenticated_root_path) ? 'active' : ''}" do %>
+                    <i class="bi bi-house-door"></i> Dashboard
+                  <% end %>
+                </li>
+                <li class="nav-item">
+                  <%= link_to tickets_path, class: "nav-link #{current_page?(tickets_path) ? 'active' : ''}" do %>
+                    <i class="bi bi-list-ul"></i> Tickets
+                  <% end %>
+                </li>
+                <li class="nav-item">
+                  <%= link_to new_ticket_path, class: "nav-link #{current_page?(new_ticket_path) ? 'active' : ''}" do %>
+                    <i class="bi bi-plus-circle"></i> New Ticket
+                  <% end %>
+                </li>
+                <li class="nav-item">
+                  <% unread_count = current_user.notifications.unread.count %>
+                  <%= link_to notifications_path, class: "nav-link #{current_page?(notifications_path) ? 'active' : ''}" do %>
+                    <i class="bi bi-bell"></i> Notifications
+                    <% if unread_count.positive? %>
+                      <span class="badge bg-danger rounded-pill"><%= unread_count %></span>
+                    <% end %>
+                  <% end %>
+                </li>
+                <li class="nav-item">
+                  <%= link_to wikis_path, class: "nav-link #{current_page?(wikis_path) ? 'active' : ''}" do %>
+                    <i class="bi bi-book"></i> Knowledge Base
+                  <% end %>
+                </li>
+                
+                <% if current_user.admin? %>
+                  <li class="nav-item mt-3">
+                    <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                      <span>Administration</span>
+                    </h6>
+                  </li>
+                  <li class="nav-item">
+                    <%= link_to admin_users_path, class: "nav-link #{current_page?(admin_users_path) ? 'active' : ''}" do %>
+                      <i class="bi bi-people"></i> Manage Users
+                    <% end %>
+                  </li>
+                <% end %>
+              </ul>
+            </div>
+          </nav>
+
+          <%# Main Content Area %>
+          <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="pt-3 pb-2 mb-3">
+              <%# Flash Messages %>
+              <% if notice %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                  <%= notice %>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              <% end %>
+              
+              <% if alert %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  <%= alert %>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              <% end %>
+
+              <%= yield %>
+            </div>
+          </main>
+        <% else %>
+          <%# Full width for non-authenticated pages %>
+          <main class="col-12">
+            <div class="container mt-5">
+              <% if notice %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                  <%= notice %>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              <% end %>
+              
+              <% if alert %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  <%= alert %>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              <% end %>
+
+              <%= yield %>
+            </div>
+          </main>
+        <% end %>
+      </div>
+    </div>
+
+    <%# Bootstrap 5 JS Bundle %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  </body>
+
+</html>

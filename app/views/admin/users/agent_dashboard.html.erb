@@ -1,0 +1,192 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1">Agent Overview: <%= @user.email %></h1>
+    <p class="text-muted mb-0">
+      Role: Agent
+      <% if @user.availability_status %>
+        | Status: <span class="badge bg-<%= @user.availability_status == 'online' ? 'success' : (@user.availability_status == 'busy' ? 'danger' : 'warning') %>">
+          <%= @user.availability_status.humanize %>
+        </span>
+      <% end %>
+    </p>
+  </div>
+  <%= link_to admin_users_path, class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left"></i> Back to Manage Users
+  <% end %>
+</div>
+
+<!-- Top summary cards row -->
+<div class="row mb-4">
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase mb-2">Lifetime Assigned</h6>
+        <div class="h3 mb-0"><%= @lifetime_assigned_count %></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase mb-2">Lifetime Completed</h6>
+        <div class="h3 mb-0"><%= @lifetime_completed_count %></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase mb-2">Completed Today</h6>
+        <div class="h3 mb-0"><%= @completed_today %></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted text-uppercase mb-2">Completed This Week</h6>
+        <div class="h3 mb-0"><%= @completed_this_week %></div>
+        <p class="text-muted small mb-0">This month: <%= @completed_this_month %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Middle row: Active and Recently Completed Tickets -->
+<div class="row mb-4">
+  <div class="col-lg-6 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Active Tickets</h5>
+        <span class="badge bg-primary"><%= @active_tickets.count %></span>
+      </div>
+      <div class="card-body p-0">
+        <% if @active_tickets.any? %>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Requester</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @active_tickets.each do |ticket| %>
+                  <tr>
+                    <td><%= link_to "##{ticket.id}", ticket_path(ticket) %></td>
+                    <td><%= truncate(ticket.title, length: 40) %></td>
+                    <td><%= ticket.user&.email || 'N/A' %></td>
+                    <td><%= status_badge(ticket.status) %></td>
+                    <td><%= priority_badge(ticket.priority) %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <div class="p-3 text-muted">
+            No active tickets assigned to this agent.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Recently Completed Tickets (Last 30 Days)</h5>
+        <span class="badge bg-success"><%= @recent_completed_tickets.count %></span>
+      </div>
+      <div class="card-body p-0">
+        <% if @recent_completed_tickets.any? %>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Requester</th>
+                  <th>Status</th>
+                  <th>Completed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @recent_completed_tickets.each do |ticket| %>
+                  <tr>
+                    <td><%= link_to "##{ticket.id}", ticket_path(ticket) %></td>
+                    <td><%= truncate(ticket.title, length: 40) %></td>
+                    <td><%= ticket.user&.email || 'N/A' %></td>
+                    <td><%= status_badge(ticket.status) %></td>
+                    <td><%= time_ago_in_words(ticket.updated_at) %> ago</td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <div class="p-3 text-muted">
+            No recently completed tickets for this agent.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom row: Priority breakdown & Resolution time -->
+<div class="row">
+  <div class="col-lg-6 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Completed Tickets by Priority (Last 30 Days)</h5>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th class="text-end">Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% Ticket.priorities.keys.each do |priority| %>
+              <tr>
+                <td><%= priority_badge(priority) %></td>
+                <td class="text-end"><%= @priority_breakdown_last_30_days[priority] || 0 %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Resolution Time</h5>
+      </div>
+      <div class="card-body">
+        <% if @average_resolution_time_hours %>
+          <p class="mb-1">
+            Average resolution time for completed tickets:
+          </p>
+          <p class="display-6 mb-0">
+            <%= @average_resolution_time_hours %>h
+          </p>
+          <p class="text-muted small mt-2 mb-0">
+            Based on tickets this agent has resolved/closed.
+          </p>
+        <% else %>
+          <p class="text-muted mb-0">
+            Not enough completed tickets to calculate resolution time.
+          </p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

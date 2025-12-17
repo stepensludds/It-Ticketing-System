@@ -1,0 +1,312 @@
+<!-- Summary Cards Row -->
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm border-success">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-1">Completed Today</h6>
+            <h2 class="mb-0"><%= @tickets_completed_today %></h2>
+          </div>
+          <div class="text-success">
+            <i class="bi bi-check-circle display-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm border-info">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-1">Completed This Week</h6>
+            <h2 class="mb-0"><%= @tickets_completed_this_week %></h2>
+          </div>
+          <div class="text-info">
+            <i class="bi bi-calendar-week display-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm border-primary">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-1">Completed This Month</h6>
+            <h2 class="mb-0"><%= @tickets_completed_this_month %></h2>
+          </div>
+          <div class="text-primary">
+            <i class="bi bi-calendar-month display-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm border-warning">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-1">Active Tickets</h6>
+            <h2 class="mb-0"><%= @active_tickets_count %></h2>
+          </div>
+          <div class="text-warning">
+            <i class="bi bi-hourglass-split display-4"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Ticket Lists Row -->
+<div class="row mb-4">
+  <!-- New / Unassigned Tickets -->
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-inbox"></i> New / Unassigned Tickets</h5>
+      </div>
+      <div class="card-body p-0">
+        <% if @new_tickets.any? %>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Requester</th>
+                  <th>Priority</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @new_tickets.each do |ticket| %>
+                  <tr>
+                    <td><%= link_to "##{ticket.id}", ticket_path(ticket), class: "text-decoration-none" %></td>
+                    <td>
+                      <%= link_to ticket.title.truncate(30), ticket_path(ticket), class: "text-decoration-none" %>
+                    </td>
+                    <td><small><%= ticket.user.email.split('@').first %></small></td>
+                    <td><%= priority_badge(ticket.priority) %></td>
+                    <td><small><%= time_ago_in_words(ticket.created_at) %> ago</small></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <div class="text-center py-4">
+            <i class="bi bi-inbox display-4 text-muted"></i>
+            <p class="text-muted mt-2 mb-0">No new tickets</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Active Tickets -->
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-briefcase"></i> All Active Tickets</h5>
+      </div>
+      <div class="card-body p-0">
+        <% if @my_active_tickets.any? %>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Agent</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @my_active_tickets.each do |ticket| %>
+                  <tr>
+                    <td><%= link_to "##{ticket.id}", ticket_path(ticket), class: "text-decoration-none" %></td>
+                    <td>
+                      <%= link_to ticket.title.truncate(30), ticket_path(ticket), class: "text-decoration-none" %>
+                    </td>
+                    <td>
+                      <small>
+                        <%= ticket.assigned_agent ? agent_link(ticket.assigned_agent) : content_tag(:span, "Unassigned", class: "text-muted") %>
+                      </small>
+                    </td>
+                    <td><%= status_badge(ticket.status) %></td>
+                    <td><small><%= time_ago_in_words(ticket.updated_at) %> ago</small></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <div class="text-center py-4">
+            <i class="bi bi-check-circle display-4 text-muted"></i>
+            <p class="text-muted mt-2 mb-0">No active tickets</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recently Closed Tickets -->
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Recently Closed Tickets</h5>
+      </div>
+      <div class="card-body p-0">
+        <% if @recently_closed_tickets.any? %>
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Requester</th>
+                <th>Closed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @recently_closed_tickets.each do |ticket| %>
+                <tr>
+                  <td><%= link_to "##{ticket.id}", ticket_path(ticket) %></td>
+                  <td><%= truncate(ticket.title, length: 40) %></td>
+                  <td><%= ticket.user&.email %></td>
+                  <td><%= time_ago_in_words(ticket.updated_at) %> ago</td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        <% else %>
+          <div class="p-3 text-muted text-center">
+            No recently closed tickets.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Analytics Row -->
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-bar-chart"></i> This Week's Completed Tickets by Priority</h5>
+      </div>
+      <div class="card-body">
+        <% if @priority_breakdown_this_week.any? %>
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Count</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% total = @priority_breakdown_this_week.values.sum %>
+                <% Ticket.priorities.keys.each do |priority| %>
+                  <% count = @priority_breakdown_this_week[priority] || 0 %>
+                  <% percentage = total > 0 ? (count.to_f / total * 100).round(1) : 0 %>
+                  <tr>
+                    <td><%= priority_badge(priority) %></td>
+                    <td><strong><%= count %></strong></td>
+                    <td>
+                      <div class="progress" style="height: 20px;">
+                        <div class="progress-bar" role="progressbar" style="width: <%= percentage %>%;" aria-valuenow="<%= percentage %>" aria-valuemin="0" aria-valuemax="100">
+                          <%= percentage %>%
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Admin-specific: Agent Performance -->
+          <% if @tickets_by_agent_this_week.present? %>
+            <hr class="my-4">
+            <h6 class="mb-3"><i class="bi bi-people"></i> Agent Performance This Week</h6>
+            <div class="table-responsive">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Agent</th>
+                    <th>Tickets Completed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @tickets_by_agent_this_week.sort_by { |_, count| -count }.first(5).each do |agent_id, count| %>
+                    <% agent = User.find_by(id: agent_id) %>
+                    <tr>
+                      <td>
+                        <%= agent ? agent_link(agent) : content_tag(:span, "Unassigned", class: "text-muted") %>
+                      </td>
+                      <td><strong><%= count %></strong></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="text-center py-4">
+            <i class="bi bi-graph-up display-4 text-muted"></i>
+            <p class="text-muted mt-2 mb-0">No completed tickets this week</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white">
+        <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-grid gap-2">
+          <%= link_to tickets_path, class: "btn btn-primary" do %>
+            <i class="bi bi-list-ul"></i> View All Tickets
+          <% end %>
+          <%= link_to admin_users_path, class: "btn btn-outline-primary" do %>
+            <i class="bi bi-people"></i> Manage Users
+          <% end %>
+          <%= link_to new_ticket_path, class: "btn btn-outline-secondary" do %>
+            <i class="bi bi-plus-circle"></i> Create New Ticket
+          <% end %>
+          <%= link_to wikis_path, class: "btn btn-outline-secondary" do %>
+            <i class="bi bi-book"></i> Knowledge Base
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-light">
+        <h6 class="mb-0"><i class="bi bi-info-circle"></i> Your Role</h6>
+      </div>
+      <div class="card-body">
+        <div class="mb-2">
+          <%= role_badge(current_user.role) %>
+        </div>
+        <p class="small text-muted mb-0">
+          You have full administrative access to the system.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

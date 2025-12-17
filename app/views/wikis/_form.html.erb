@@ -1,0 +1,57 @@
+<div class="notice" style="background-color: #fff3cd; padding: 10px; margin-bottom: 20px; border: 1px solid #ffc107;">
+  <strong>Important:</strong> Do not include end-user names or personal data in wiki content.
+</div>
+
+<%= form_with(model: @wiki, local: true) do |form| %>
+  <% if @wiki.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@wiki.errors.count, "error") %> prohibited this wiki from being saved:</h2>
+      <ul>
+        <% @wiki.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title, "Wiki Title" %>
+    <%= form.text_field :title, required: true, style: "width: 100%;" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :content, "Wiki Content / Explanation" %>
+    <%= form.text_area :content, required: true, rows: 10, style: "width: 100%;" %>
+  </div>
+
+  <% if @wiki.ticket.present? || @wiki.original_title.present? %>
+    <hr style="margin: 1.5rem 0;">
+    <h3>Original Issue (Anonymised)</h3>
+    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">
+      These fields capture the original ticket issue. Please remove any personal or sensitive information before saving.
+    </p>
+
+    <div class="field">
+      <%= form.label :original_title, "Original Issue Title" %>
+      <%= form.text_field :original_title, style: "width: 100%;" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :original_description, "Original Issue Description" %>
+      <%= form.text_area :original_description, rows: 8, style: "width: 100%;" %>
+      <p style="color: #666; font-size: 0.85rem; margin-top: 0.25rem;">
+        Please remove any personal or sensitive information from this description before saving.
+      </p>
+    </div>
+  <% end %>
+
+  <% if @wiki.ticket.present? %>
+    <%= form.hidden_field :ticket_id %>
+    <p><em>This wiki will be linked to Ticket #<%= @wiki.ticket.id %>: <%= @wiki.ticket.title %></em></p>
+  <% end %>
+
+  <div class="actions">
+    <%= form.submit "Save Wiki" %>
+    <%= link_to "Cancel", @wiki.persisted? ? wiki_path(@wiki) : wikis_path %>
+  </div>
+<% end %>

@@ -1,0 +1,47 @@
+<% # Only show internal comments to admins and agents %>
+<% return if comment.internal? && current_user.end_user? %>
+
+<li class="list-group-item" id="<%= dom_id(comment) %>">
+  <div class="d-flex justify-content-between">
+    <div>
+      <strong><%= agent_link(comment.user) %></strong>
+      <%= role_badge(comment.user.role) %>
+      <small class="text-muted">
+        • <%= time_ago_in_words(comment.created_at) %> ago
+      </small>
+      <% if comment.internal? %>
+        <span class="badge bg-warning text-dark ms-2">
+          <i class="bi bi-lock"></i> Internal note
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-2">
+    <%= simple_format(comment.body) %>
+  </div>
+
+  <% if comment.attachments.attached? %>
+    <div class="mt-2">
+      <strong><i class="bi bi-paperclip"></i> Attachments:</strong>
+      <ul class="list-unstyled mb-0 mt-1">
+        <% comment.attachments.each do |attachment| %>
+          <li class="d-flex justify-content-between align-items-center py-1">
+            <div>
+              <i class="bi bi-file-earmark"></i>
+              <%= attachment.filename.to_s %>
+              <small class="text-muted">
+                (<%= number_to_human_size(attachment.byte_size) %>)
+              </small>
+            </div>
+            <%= link_to rails_blob_path(attachment, disposition: "attachment"),
+                        class: "btn btn-sm btn-outline-secondary" do %>
+              <i class="bi bi-download"></i>
+              Download
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</li>

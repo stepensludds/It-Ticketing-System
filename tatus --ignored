@@ -1,0 +1,64 @@
+app/assets/stylesheets/application.css:250: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:254: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:268: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:584: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:588: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:598: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:602: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:606: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:817: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:821: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:826: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:830: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:835: trailing whitespace.
+[32m+[m[41m  [m
+app/assets/stylesheets/application.css:839: trailing whitespace.
+[32m+[m[41m  [m
+app/helpers/application_helper.rb:15: trailing whitespace.
+[32m+[m[41m    [m
+app/helpers/application_helper.rb:32: trailing whitespace.
+[32m+[m[41m    [m
+app/helpers/application_helper.rb:47: trailing whitespace.
+[32m+[m[41m    [m
+app/helpers/application_helper.rb:56: trailing whitespace.
+[32m+[m[41m    [m
+app/helpers/application_helper.rb:59: trailing whitespace.
+[32m+[m[41m    [m
+app/views/layouts/application.html.erb:37: trailing whitespace.
+[32m+[m[41m        [m
+app/views/layouts/application.html.erb:42: trailing whitespace.
+[32m+[m[41m          [m
+app/views/layouts/application.html.erb:50: trailing whitespace.
+[32m+[m[32m                  <i class="bi bi-person-circle"></i>[m[41m [m
+app/views/layouts/application.html.erb:60: trailing whitespace.
+[32m+[m[41m                  [m
+app/views/layouts/application.html.erb:78: trailing whitespace.
+[32m+[m[41m                  [m
+app/views/layouts/application.html.erb:130: trailing whitespace.
+[32m+[m[41m                [m
+app/views/layouts/application.html.erb:157: trailing whitespace.
+[32m+[m[41m              [m
+app/views/layouts/application.html.erb:178: trailing whitespace.
+[32m+[m[41m              [m
+config/routes.rb:15: trailing whitespace.
+[32m+[m[41m  [m
+config/routes.rb:22: trailing whitespace.
+[32m+[m[41m  [m
+config/routes.rb:28: trailing whitespace.
+[32m+[m[41m  [m
+config/routes.rb:31: trailing whitespace.
+[32m+[m[41m  [m
+config/routes.rb:39: trailing whitespace.
+[32m+[m[41m  [m

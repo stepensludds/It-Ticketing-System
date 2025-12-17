@@ -1,0 +1,879 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+/* ===== Custom Styles for Ticketing System ===== */
+
+/* Body and Layout */
+body {
+  font-size: 0.95rem;
+  background-color: #f8f9fa;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 56px);
+  padding-top: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid #dee2e6;
+}
+
+.sidebar .nav-link {
+  font-weight: 500;
+  color: #333;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  margin-bottom: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+  color: #0d6efd;
+  background-color: #e7f1ff;
+}
+
+.sidebar .nav-link.active {
+  color: #0d6efd;
+  background-color: #e7f1ff;
+  font-weight: 600;
+}
+
+.sidebar .nav-link i {
+  margin-right: 0.5rem;
+  width: 1.25rem;
+  text-align: center;
+}
+
+.sidebar-heading {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+/* Main Content Area */
+main {
+  padding-top: 1rem;
+  min-height: calc(100vh - 56px);
+}
+
+/* Card Enhancements */
+.card {
+  border: none;
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  border-bottom: 1px solid #dee2e6;
+  background-color: #fff;
+  font-weight: 600;
+}
+
+/* Table Improvements */
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  color: #6c757d;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa;
+  cursor: pointer;
+}
+
+/* Badge Styling */
+.badge {
+  font-weight: 500;
+  padding: 0.35em 0.65em;
+  font-size: 0.85rem;
+}
+
+/* Button Enhancements */
+.btn {
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(13, 110, 253, 0.2);
+}
+
+/* Form Styling */
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+/* Navbar Enhancements */
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.navbar-brand i {
+  margin-right: 0.5rem;
+}
+
+.navbar .dropdown-item {
+  cursor: pointer;
+}
+
+.navbar .dropdown-item:active {
+  background-color: #0d6efd;
+}
+
+/* Fix button_to in dropdown to look like a link */
+.dropdown-menu form {
+  margin: 0;
+}
+
+.dropdown-menu .dropdown-item {
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  padding: 0.25rem 1rem;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Page Header Styling */
+.border-bottom {
+  border-bottom: 2px solid #dee2e6 !important;
+}
+
+.h2 {
+  font-weight: 600;
+  color: #212529;
+}
+
+/* Dashboard Stats Cards */
+.card.border-primary {
+  border-left: 4px solid #0d6efd !important;
+}
+
+.card.border-warning {
+  border-left: 4px solid #ffc107 !important;
+}
+
+.card.border-success {
+  border-left: 4px solid #198754 !important;
+}
+
+.card.border-secondary {
+  border-left: 4px solid #6c757d !important;
+}
+
+/* List Group Styling */
+.list-group-item {
+  border-left: none;
+  border-right: none;
+  transition: background-color 0.2s ease;
+}
+
+.list-group-item:first-child {
+  border-top: none;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+.list-group-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Alert Styling */
+.alert {
+  border-left: 4px solid;
+  border-radius: 0.375rem;
+}
+
+.alert-success {
+  border-left-color: #198754;
+}
+
+.alert-danger {
+  border-left-color: #dc3545;
+}
+
+.alert-warning {
+  border-left-color: #ffc107;
+}
+
+/* Shadow Utilities */
+.shadow-sm {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767.98px) {
+  .sidebar {
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #dee2e6;
+  }
+  
+  main {
+    padding-top: 0.5rem;
+  }
+  
+  .btn-toolbar {
+    margin-bottom: 1rem !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .sidebar,
+  .navbar,
+  .btn-toolbar,
+  .card-header {
+    display: none;
+  }
+  
+  main {
+    padding: 0;
+  }
+}
+
+/* Loading States */
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Focus Visible for Accessibility */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ===== Login Page Styles ===== */
+
+/* Login Page Container */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 1rem;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.login-container .row {
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+/* Left Column - Branding */
+.login-branding {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+  color: white;
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-branding::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: pulse 15s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+.branding-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.logo-section {
+  margin-bottom: 3rem;
+}
+
+.brand-name {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.brand-tagline {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 0;
+}
+
+.features-list {
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.95);
+}
+
+.feature-item i {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  color: #90ee90;
+  flex-shrink: 0;
+}
+
+/* Right Column - Login Form */
+.login-form-section {
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+.login-form-content {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Mobile Logo */
+.mobile-logo {
+  margin-bottom: 2rem;
+}
+
+.brand-name-mobile {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0d6efd;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Form Header */
+.form-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.form-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #212529;
+  margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+  font-size: 1rem;
+  color: #6c757d;
+  margin-bottom: 0;
+}
+
+/* Company Email Notice */
+.company-email-notice {
+  background: #e7f1ff;
+  border-left: 4px solid #0d6efd;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: #084298;
+}
+
+.company-email-notice i {
+  margin-right: 0.75rem;
+  margin-top: 0.125rem;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Login Form */
+.login-form .form-label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.login-form .form-control-lg {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #dee2e6;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.login-form .form-control-lg:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+  transform: translateY(-2px);
+}
+
+.login-form .form-check {
+  padding-left: 1.75rem;
+}
+
+.login-form .form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  cursor: pointer;
+}
+
+.login-form .form-check-label {
+  cursor: pointer;
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Login Button */
+.login-button {
+  padding: 0.875rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(13, 110, 253, 0.3);
+  background: linear-gradient(135deg, #0b5ed7 0%, #084298 100%);
+}
+
+.login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(13, 110, 253, 0.2);
+}
+
+/* Form Footer */
+.form-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #dee2e6;
+}
+
+.form-footer a {
+  color: #0d6efd;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.form-footer a:hover {
+  color: #0a58ca;
+  text-decoration: underline;
+}
+
+/* Security Notice */
+.security-notice {
+  text-align: center;
+  margin-top: 2rem;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.security-notice i {
+  margin-right: 0.5rem;
+  color: #198754;
+  font-size: 1.125rem;
+}
+
+/* Responsive Adjustments for Login Page */
+@media (max-width: 991.98px) {
+  .login-page {
+    padding: 1rem;
+  }
+  
+  .login-form-section {
+    padding: 2rem 1.5rem;
+  }
+  
+  .login-container .row {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .login-form-section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .form-title {
+    font-size: 1.5rem;
+  }
+  
+  .brand-name-mobile {
+    font-size: 1.75rem;
+  }
+  
+  .company-email-notice {
+    font-size: 0.85rem;
+    padding: 0.875rem;
+  }
+}
+
+/* Override navbar and sidebar for login page */
+body:has(.login-page) .navbar,
+body:has(.login-page) .sidebar {
+  display: none;
+}
+
+body:has(.login-page) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ===== User Status Indicator Styles ===== */
+
+/* Status indicator circle in navbar */
+.user-status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Status colors */
+.status-online {
+  background-color: #28a745;
+  box-shadow: 0 0 4px rgba(40, 167, 69, 0.6);
+}
+
+.status-busy {
+  background-color: #dc3545;
+  box-shadow: 0 0 4px rgba(220, 53, 69, 0.6);
+}
+
+.status-away {
+  background-color: #ffc107;
+  box-shadow: 0 0 4px rgba(255, 193, 7, 0.6);
+}
+
+/* Dropdown status form styling */
+.dropdown-menu form {
+  min-width: 250px;
+}
+
+.dropdown-menu .form-select-sm {
+  font-size: 0.875rem;
+}
+
+.dropdown-menu .gap-2 {
+  gap: 0.5rem !important;
+}
+
+/* ===== Wiki / Knowledge Base Styles ===== */
+
+/* Wiki Page Container */
+.wiki-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Wiki Header Card */
+.wiki-header-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.wiki-header-card h1 {
+  margin-bottom: 0.5rem;
+  color: #212529;
+  font-weight: 600;
+}
+
+.wiki-meta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0;
+}
+
+.wiki-meta a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.wiki-meta a:hover {
+  text-decoration: underline;
+}
+
+/* Wiki Layout - Two Column */
+.wiki-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Wiki Cards */
+.wiki-original-issue-card,
+.wiki-content-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  flex: 1 1 300px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.wiki-original-issue-card h2,
+.wiki-content-card h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.wiki-original-title {
+  margin-bottom: 0.5rem;
+  color: #212529;
+}
+
+.wiki-original-description,
+.wiki-content-body {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: #495057;
+}
+
+/* Wiki Actions */
+.wiki-actions {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.wiki-actions .btn {
+  margin: 0;
+}
+
+/* Wiki Table */
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.wiki-table th,
+.wiki-table td {
+  border-bottom: 1px solid #dee2e6;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.wiki-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #495057;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05rem;
+}
+
+.wiki-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.wiki-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.wiki-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wiki-table a {
+  color: #0d6efd;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.wiki-table a:hover {
+  text-decoration: underline;
+}
+
+.wiki-table .text-muted {
+  color: #6c757d !important;
+  font-style: italic;
+}
+
+/* Responsive Wiki Layout */
+@media (max-width: 767.98px) {
+  .wiki-page {
+    padding: 1rem;
+  }
+  
+  .wiki-layout {
+    flex-direction: column;
+  }
+  
+  .wiki-original-issue-card,
+  .wiki-content-card {
+    flex: 1 1 100%;
+  }
+  
+  .wiki-table {
+    font-size: 0.875rem;
+  }
+  
+  .wiki-table th,
+  .wiki-table td {
+    padding: 0.5rem;
+  }
+  
+  .wiki-actions {
+    flex-direction: column;
+  }
+  
+  .wiki-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Wiki Form Specific Styles */
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.field input[type="text"],
+.field textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.field input[type="text"]:focus,
+.field textarea:focus {
+  border-color: #86b7fe;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
